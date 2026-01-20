@@ -1,0 +1,27 @@
+
+services:
+  mysql_tarea:
+    build: ../mysql        
+    container_name: mysql_tarea
+    networks:
+      - redtarea
+    volumes:
+      - volumentarea:/var/lib/mysql
+
+  nginx_tarea:
+    build: ../nginx        
+    container_name: nginx_tarea
+    networks:
+      - redtarea
+    volumes:
+      - volumentarea:/usr/share/nginx/html
+    ports:
+      - "57:80"
+
+networks:
+  redtarea:
+    external: true
+
+volumes:
+  volumentarea:
+    external: true
